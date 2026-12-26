@@ -26,6 +26,7 @@ while i<=20:
         x,y,w,h=face
         cv2.rectangle(pic,(x,y),(x+w,y+h),(0, 255, 255))
         meface=facegray[y:y+h,x:x+w]
+        meface=cv2.resize(meface,(130,100))
         cv2.imwrite("%s/%s.png"%(path,i),meface)
         
     cv2.imshow("image",pic)
